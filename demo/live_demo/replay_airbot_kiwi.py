@@ -295,7 +295,7 @@ def launch_render(render, model, B, offsets, rs):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--batch", type=int, default=16)
+    ap.add_argument("--batch", type=int, default=64, help="工位数(默认64=8×8);16=4×4")
     ap.add_argument("--seconds", type=float, default=5.5)
     ap.add_argument("--gs_cam_id", type=int, default=0, help="0=eye_side")
     ap.add_argument("--gs_w", type=int, default=320)

@@ -10,7 +10,7 @@
 cd /home/lee3/gs_playground
 env -u WAYLAND_DISPLAY WINIT_UNIX_BACKEND=x11 DISPLAY=:1 MUJOCO_GL=glfw \
   PATH=/home/lee3/gs_playground/.venv/bin:$PATH \
-  .venv/bin/python -u demo/live_demo/replay_airbot_kiwi.py --live --batch 16
+  .venv/bin/python -u demo/live_demo/replay_airbot_kiwi.py --live --batch 64
 ```
 
 - 起窗后 **鼠标拖动旋转视角、滚轮缩放**,自己找角度后用录屏软件录制该窗口;关闭窗口退出。
@@ -24,7 +24,7 @@ env -u WAYLAND_DISPLAY WINIT_UNIX_BACKEND=x11 DISPLAY=:1 MUJOCO_GL=glfw \
 
 | 参数 | 默认 | 说明 |
 |---|---|---|
-| `--batch` | 16 | 工位数(4×4)。`9`/`4` 可减少 |
+| `--batch` | 64 | 工位数(8×8)。`16`=4×4,`9`/`4` 更少 |
 | `--speed` | 1.0 | 播放速度倍率。`0.7` 放慢好录 |
 | `--quality` | quality | `quality`=阴影+SSAO+SSGI(最精致) / `off`=最快最平 |
 | `--tonemap` | aces | `aces`=电影感(高光柔和对比强) / `none`=线性 |
