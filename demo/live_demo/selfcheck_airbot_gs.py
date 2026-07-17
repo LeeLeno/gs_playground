@@ -2,6 +2,8 @@
 渲染轨迹首帧+中间帧，存 png。复用 replay.py 的渲染逻辑但换 airbot 资产。
 """
 import os
+from pathlib import Path
+
 import numpy as np
 import torch
 import mediapy
@@ -9,10 +11,13 @@ import motrixsim as mx
 from motrixsim import SceneData, forward_kinematic
 from gaussian_renderer import BatchSplatConfig, MtxBatchSplatRenderer
 
-ROOT = "/home/lee3/gs_playground/demo/live_demo/assets/models/robots/manipulation/airbot_play"
+# 全部相对本文件定位，换机器/clone 后无需改路径（与 replay_airbot_kiwi.py 同款约定）
+DEMO_DIR = Path(__file__).resolve().parent
+ROOT = (DEMO_DIR / "assets" / "models" / "robots" / "manipulation" / "airbot_play").as_posix()
 XML = f"{ROOT}/xmls/airbot_kiwi.xml"
 GS = f"{ROOT}/3dgs"
-TRAJ = "/home/lee3/gs_playground/demo/live_demo/replay_airbot_kiwi/dof_traj.npz"
+TRAJ = (DEMO_DIR / "replay_airbot_kiwi" / "dof_traj.npz").as_posix()
+OUT_DIR = DEMO_DIR / "shot_airbot_kiwi"
 
 
 def quat_xyzw_to_matrix(q):
@@ -94,10 +99,11 @@ def main():
         return (np.clip(rgb, 0, 1)*255).astype(np.uint8)
 
     print("首帧 GS 渲染中（首次加载 CUDA 核约 1 分钟）...", flush=True)
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
     T = len(dof)
     for name, fi in [("first", 0), ("mid", T//2), ("last", T-1)]:
         img = render(fi)
-        out = f"/tmp/airbot_gs_{name}.png"
+        out = (OUT_DIR / f"selfcheck_{name}.png").as_posix()
         mediapy.write_image(out, img)
         print(f"存 {out}  shape={img.shape}", flush=True)
     print("SELFCHECK_DONE", flush=True)

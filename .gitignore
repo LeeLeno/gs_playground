@@ -36,6 +36,8 @@ __MACOSX/
 # Project outputs
 demo/live_demo/shot/
 demo/live_demo/captures/
+demo/live_demo/shot_airbot_kiwi/
+demo/live_demo/*.mp4
 data/navigation*/
 benchmark/outputs/
 
